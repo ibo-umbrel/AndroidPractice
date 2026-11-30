@@ -34,4 +34,6 @@ request button again. If the state were read only once in onCreate, the UI would
 
 ## Screenshots
 
-Put screenshots in `screenshots/`: three camera states, Settings, overlay Switch, one-time location.
+| Camera permission dialog | Overlay permission (Settings) | Location dialog (precise / approximate, "Only this time") |
+|---|---|---|
+| <img src="screenshots/camera-request-dialog.png" width="250"> | <img src="screenshots/overlay-settings.png" width="250"> | <img src="screenshots/location-dialog.png" width="250"> |
