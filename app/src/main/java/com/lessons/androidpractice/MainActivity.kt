@@ -36,6 +36,7 @@ enum class Screen(val label: String, val icon: Int) {
     CAMERA("Camera", R.drawable.ic_favorite),
     OVERLAY("Overlay", R.drawable.ic_account_box),
     LOCATION("Location", R.drawable.ic_home),
+    NOTIFY("Notify", R.drawable.ic_favorite),
 }
 
 @Composable
@@ -61,6 +62,7 @@ fun PermissionsLabApp() {
                 Screen.CAMERA -> CameraScreen(m)
                 Screen.OVERLAY -> OverlayScreen(m)
                 Screen.LOCATION -> LocationScreen(m)
+                Screen.NOTIFY -> NotificationScreen(m)
             }
         }
     }
