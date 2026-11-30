@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
 enum class Screen(val label: String, val icon: Int) {
     NETWORK("Network", R.drawable.ic_home),
     CAMERA("Camera", R.drawable.ic_favorite),
+    OVERLAY("Overlay", R.drawable.ic_account_box),
 }
 
 @Composable
@@ -57,6 +58,7 @@ fun PermissionsLabApp() {
             when (current) {
                 Screen.NETWORK -> NetworkScreen(m)
                 Screen.CAMERA -> CameraScreen(m)
+                Screen.OVERLAY -> OverlayScreen(m)
             }
         }
     }
