@@ -4,88 +4,70 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import com.lessons.androidpractice.data.FileDownloader
+import com.lessons.androidpractice.experiments.A
+import com.lessons.androidpractice.experiments.RetainedCounter
+import com.lessons.androidpractice.experiments.ScopesViewModel
+import com.lessons.androidpractice.experiments.SingletonCounter
+import com.lessons.androidpractice.experiments.UnscopedCounter
+import com.lessons.androidpractice.logging.Logger
+import com.lessons.androidpractice.ui.AppNavHost
 import com.lessons.androidpractice.ui.theme.AndroidPracticeTheme
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
+@AndroidEntryPoint
+class MainActivity : ComponentActivity()
+{
+    // Field injection: Android creates activities, so Hilt cannot use the constructor
+    @Inject
+    lateinit var logger: Logger
+
+    @Inject
+    lateinit var fileDownloader: FileDownloader
+
+    // Q9: two fields of the same unscoped type
+    @Inject
+    lateinit var a: A
+
+    @Inject
+    lateinit var secondA: A
+
+    // Q16: scope experiment
+    @Inject
+    lateinit var unscoped: UnscopedCounter
+
+    @Inject
+    lateinit var singleton: SingletonCounter
+
+    @Inject
+    lateinit var retained: RetainedCounter
+
+    private val scopesViewModel: ScopesViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?)
+    {
         super.onCreate(savedInstanceState)
+        logger.log("MainActivity created")
+        logger.log("Q9: same A instance? ${a === secondA}")
+        logger.log("Q14: download client timeout = ${fileDownloader.timeoutMillis} ms")
+        logger.log(
+            "Q16 MainActivity: unscoped #${unscoped.number}, singleton #${singleton.number}, " +
+                "retained #${retained.number}, viewModel #${scopesViewModel.viewModelCounter.number}"
+        )
+
         enableEdgeToEdge()
         setContent {
             AndroidPracticeTheme {
-                AndroidPracticeApp()
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    AppNavHost(modifier = Modifier.padding(innerPadding))
+                }
             }
         }
-    }
-}
-
-@PreviewScreenSizes
-@Composable
-fun AndroidPracticeApp() {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
-
-    NavigationSuiteScaffold(
-        navigationSuiteItems = {
-            AppDestinations.entries.forEach {
-                item(
-                    icon = {
-                        Icon(
-                            painterResource(it.icon),
-                            contentDescription = it.label
-                        )
-                    },
-                    label = { Text(it.label) },
-                    selected = it == currentDestination,
-                    onClick = { currentDestination = it }
-                )
-            }
-        }
-    ) {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
-        }
-    }
-}
-
-enum class AppDestinations(
-    val label: String,
-    val icon: Int,
-) {
-    HOME("Home", R.drawable.ic_home),
-    FAVORITES("Favorites", R.drawable.ic_favorite),
-    PROFILE("Profile", R.drawable.ic_account_box),
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    AndroidPracticeTheme {
-        Greeting("Android")
     }
 }

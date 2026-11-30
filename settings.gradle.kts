@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "AndroidPractice"
 include(":app")
+include(":car")
  

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Debug only: instrumented tests talk to MockWebServer over plain http://localhost -->
+    <application android:usesCleartextTraffic="true" />
+
+</manifest>
