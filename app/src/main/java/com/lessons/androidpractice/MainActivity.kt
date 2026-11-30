@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
 
 enum class Screen(val label: String, val icon: Int) {
     NETWORK("Network", R.drawable.ic_home),
+    CAMERA("Camera", R.drawable.ic_favorite),
 }
 
 @Composable
@@ -55,6 +56,7 @@ fun PermissionsLabApp() {
             val m = Modifier.padding(padding)
             when (current) {
                 Screen.NETWORK -> NetworkScreen(m)
+                Screen.CAMERA -> CameraScreen(m)
             }
         }
     }
